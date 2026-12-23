@@ -1,0 +1,3 @@
+import mongoose from 'mongoose';
+const schema=new mongoose.Schema({booking:{type:mongoose.Schema.Types.ObjectId,ref:'Booking',required:true},customer:{type:mongoose.Schema.Types.ObjectId,ref:'User',required:true},provider:{type:mongoose.Schema.Types.ObjectId,ref:'Provider',required:true},category:String,description:{type:String,required:true},status:{type:String,enum:['OPEN','UNDER_REVIEW','WAITING_FOR_CUSTOMER','WAITING_FOR_PROVIDER','ESCALATED','RESOLVED','CLOSED'],default:'OPEN'},assignedAgent:{type:mongoose.Schema.Types.ObjectId,ref:'User'},resolution:String},{timestamps:true});
+export default mongoose.model('Dispute',schema);
