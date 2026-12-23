@@ -47,7 +47,6 @@ If Docker is unavailable, install and start MongoDB locally at `127.0.0.1:27017`
 
 ```bash
 cd backend
-cp .env.example .env
 npm install
 npm run seed
 npm run dev
@@ -57,7 +56,6 @@ npm run dev
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev
 ```
@@ -71,7 +69,7 @@ Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `backend/.env` before runnin
 
 ## Environment
 
-The Vite development server proxies `/api` requests to `http://127.0.0.1:5000`, so local frontend requests do not need a hard-coded API host. For production, set `VITE_API_BASE_URL` to the deployed API base URL (including `/api/v1`). See `backend/.env.example` and `frontend/.env.example`. Keep secrets only in backend environment variables. Never commit `.env`.
+The Vite development server proxies `/api` requests to `http://127.0.0.1:5000`, so local frontend requests do not need a hard-coded API host. For production, set `VITE_API_BASE_URL` to the deployed API base URL (including `/api/v1`). Keep environment configuration in ignored local `.env` files. Never commit `.env`.
 
 ## Implemented Foundation
 

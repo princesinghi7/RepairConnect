@@ -11,10 +11,23 @@ where node >nul 2>nul || (echo ERROR: Install Node.js 20 or newer first.& pause 
 where npm >nul 2>nul || (echo ERROR: npm was not found. Reinstall Node.js with npm.& pause & exit /b 1)
 
 if not exist "backend\.env" (
-  copy "backend\.env.example" "backend\.env" >nul
+  > "backend\.env" echo NODE_ENV=development
+  >> "backend\.env" echo PORT=5000
+  >> "backend\.env" echo MONGODB_URI=mongodb://127.0.0.1:27017/repairconnect
+  >> "backend\.env" echo JWT_ACCESS_SECRET=local_dev_only_change_this_secret_please_123456789
+  >> "backend\.env" echo JWT_ACCESS_EXPIRES=1d
+  >> "backend\.env" echo CLIENT_URL=http://localhost:5173,http://127.0.0.1:5173
+  >> "backend\.env" echo SEED_ADMIN_EMAIL=admin@repairconnect.local
+  >> "backend\.env" echo SEED_ADMIN_PASSWORD=ChangeThisPassword123!
   echo Created backend\.env. Default local MongoDB URI is configured.
 )
-if not exist "frontend\.env" copy "frontend\.env.example" "frontend\.env" >nul
+if not exist "frontend\.env" (
+  > "frontend\.env" echo # Leave empty for local development; Vite proxies /api to the backend.
+  >> "frontend\.env" echo VITE_API_BASE_URL=
+  >> "frontend\.env" echo VITE_SOCKET_URL=http://localhost:5000
+  >> "frontend\.env" echo VITE_RAZORPAY_KEY_ID=
+  >> "frontend\.env" echo VITE_GOOGLE_MAPS_API_KEY=
+)
 
 where docker >nul 2>nul
 if %errorlevel%==0 (
